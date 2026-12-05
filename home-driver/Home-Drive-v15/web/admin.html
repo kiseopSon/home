@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP 접근 관리 · Home Drive</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">HD</span><span>Home Drive<small>내부 관리자</small></span></a>
+    <nav aria-label="관리자 메뉴">
+      <span class="nav-button active"><span class="icon" aria-hidden="true">◈</span> IP 접근 관리</span>
+      <a class="nav-button" id="back-to-drive" href="/">파일 탐색기</a>
+    </nav>
+    <div class="sidebar-footer"><span class="status-dot"></span> 이 PC에서만 열림</div>
+  </aside>
+  <main>
+    <header class="top"><div><p class="kicker">접근 제어</p><h1>IP 접근 관리</h1><p class="sub" id="domain"></p></div></header>
+    <section class="panel admin-section">
+      <h2>IP 승인</h2>
+      <p class="muted">접속 불가 화면에 표시된 IP를 입력하면 해당 IP에서 파일을 열 수 있습니다.</p>
+      <form class="approve" id="approve">
+        <label>IP 주소<input required id="ip" placeholder="예: 203.0.113.24" maxlength="64" autocomplete="off" spellcheck="false"></label>
+        <label>메모 (선택)<input id="label" placeholder="예: 작업실" maxlength="80"></label>
+        <button class="button primary">승인</button>
+      </form>
+    </section>
+    <section class="panel admin-list" aria-label="승인된 IP">
+      <div class="panel-top"><strong>승인된 IP</strong><span id="count" class="muted"></span></div>
+      <div class="table-wrap">
+        <table><thead><tr><th scope="col">IP 주소</th><th scope="col">메모</th><th scope="col" class="date">승인일</th><th scope="col"><span class="visually-hidden">작업</span></th></tr></thead><tbody id="addresses"></tbody></table>
+      </div>
+      <p id="empty" class="admin-empty muted" hidden>승인된 IP가 없습니다.</p>
+    </section>
+    <section class="panel admin-section" aria-labelledby="uploads-title">
+      <div class="panel-top"><h2 id="uploads-title">임시 업로드 승인</h2><button class="button secondary compact" id="reload-uploads" type="button">새로고침</button></div>
+      <p class="muted">승인한 항목만 공유 폴더에 정식으로 등록됩니다.</p>
+      <p class="muted" id="pending-empty" role="status"></p>
+      <ul class="trash-list" id="pending-uploads"></ul>
+    </section>
+    <section class="panel admin-section index-panel">
+      <div><h2>검색 색인</h2><p class="muted" id="index-status" role="status"></p></div>
+      <button id="refresh" class="button secondary">지금 갱신</button>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+</div>
+</body>
+</html>

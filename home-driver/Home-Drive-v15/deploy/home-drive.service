@@ -1,0 +1,15 @@
+[Unit]
+Description=Home Drive file server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/home-drive
+ExecStart=/usr/bin/python3 %h/home-drive/server.py --config %h/home-drive/config.toml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+UMask=0027
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,8 @@
+domain = "drive.example.com"
+storage_root = "G:\\study"
+state_directory = "C:\\Users\\icaru\\AppData\\Local\\home-drive"
+proxy_key = "61528d1697abfe7a52cb5daea159b0f801192c08575603c1176ef6b08fa49efa"
+public_port = 8765
+admin_port = 8766
+max_upload_gib = 20
+scan_interval_seconds = 300

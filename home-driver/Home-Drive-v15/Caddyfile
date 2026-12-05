@@ -1,0 +1,7 @@
+drive.example.com {
+    reverse_proxy 127.0.0.1:8765 {
+        header_up Host drive.example.com
+        header_up X-HomeDrive-IP {http.request.remote.host}
+        header_up X-HomeDrive-Key 61528d1697abfe7a52cb5daea159b0f801192c08575603c1176ef6b08fa49efa
+    }
+}

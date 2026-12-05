@@ -1,0 +1,3 @@
+# Python 3.11+ includes tomllib in the standard library.
+# On Python 3.10 install tomli so config.toml can be read.
+tomli>=2.0.1; python_version < "3.11"

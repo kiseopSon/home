@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파일 탐색기 · Home Drive</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">HD</span><span>Home Drive<small>개인 저장소</small></span></a>
+    <nav aria-label="저장소 메뉴">
+      <button class="nav-button active" id="root"><span class="icon" aria-hidden="true">▤</span> 모든 파일</button>
+      <a class="nav-button" id="admin-link" href="/admin/" hidden><span class="icon" aria-hidden="true">◈</span> IP 관리</a>
+    </nav>
+    <div class="sidebar-footer"><span class="status-dot"></span> 승인된 연결</div>
+  </aside>
+  <main>
+    <header class="drive-hero">
+      <h1>내 저장소 검색</h1>
+      <form class="search hero-search" id="search-form" role="search">
+        <label for="search" class="visually-hidden">파일 이름 또는 경로 검색</label>
+        <input type="search" id="search" placeholder="파일 이름 또는 경로를 입력하세요" maxlength="256" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+    </header>
+    <section class="panel" id="drop-area" aria-label="파일 목록">
+      <div class="panel-top drive-toolbar">
+        <div class="location"><nav class="breadcrumbs" id="breadcrumbs" aria-label="현재 위치"></nav><span id="count" class="muted"></span></div>
+        <div class="actions">
+          <button class="button secondary" id="open-trash" type="button">휴지통</button>
+          <button class="button secondary" id="new-folder">새 폴더</button>
+          <label class="button primary upload-picker">
+            파일 업로드
+            <input id="upload" type="file" multiple>
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="file-table" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">이름</th><th scope="col" role="columnheader" class="size">크기</th><th scope="col" role="columnheader" class="date">수정일</th><th scope="col" role="columnheader"><span class="visually-hidden">작업</span></th></tr></thead>
+          <tbody id="list" role="rowgroup"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <span class="empty-icon" aria-hidden="true">▤</span><h2 id="empty-title"></h2><p id="empty-text"></p>
+      </div>
+      <div class="panel-footer"><span id="index-status" class="muted" role="status"></span><button class="button secondary compact" id="more" hidden>더 보기</button></div>
+    </section>
+    <section class="transfers panel" id="transfers" hidden aria-label="업로드 진행 상황">
+      <div class="panel-top"><strong>업로드</strong></div><ul id="jobs"></ul>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+</div>
+<dialog id="folder-dialog">
+  <form id="folder-form">
+    <h2>새 폴더</h2>
+    <label>폴더 이름<input id="folder-name" required maxlength="255" autocomplete="off"></label>
+    <p class="form-error" id="folder-error" role="alert"></p>
+    <div class="actions"><button class="button secondary" type="button" id="cancel-folder">취소</button><button class="button primary" type="submit">만들기</button></div>
+  </form>
+</dialog>
+<dialog id="zip-dialog" aria-labelledby="zip-title" aria-describedby="zip-question">
+  <form method="dialog">
+    <h2 id="zip-title">ZIP 업로드 방식</h2>
+    <p id="zip-question"></p>
+    <div class="actions zip-actions">
+      <button class="button secondary" value="cancel" autofocus>취소</button>
+      <button class="button secondary" value="keep">ZIP 그대로 저장</button>
+      <button class="button primary" value="extract">압축 풀어서 저장</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-question">
+  <form method="dialog">
+    <h2 id="delete-title"></h2>
+    <p id="delete-question"></p>
+    <p class="muted">휴지통으로 이동하며, 20일 뒤 영구 삭제됩니다.</p>
+    <div class="actions zip-actions">
+      <button class="button secondary" value="cancel" autofocus>취소</button>
+      <button class="button secondary danger" value="delete">삭제</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="trash-dialog" class="trash-dialog" aria-labelledby="trash-title">
+  <header class="preview-header">
+    <div><h2 id="trash-title">휴지통</h2><p class="muted">삭제한 파일과 폴더는 20일 동안 복원할 수 있습니다.</p></div>
+    <form method="dialog"><button class="button secondary compact">닫기</button></form>
+  </header>
+  <p class="notice" id="trash-status" role="status" hidden></p>
+  <ul id="trash-list" class="trash-list"></ul>
+</dialog>
+<dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+  <header class="preview-header">
+    <div><p class="kicker" id="preview-kind">미리보기</p><h2 id="preview-title"></h2><p id="preview-path" class="muted"></p></div>
+    <button class="button secondary compact" id="preview-close" type="button" autofocus>닫기</button>
+  </header>
+  <div class="preview-toolbar">
+    <button class="button secondary compact" id="preview-back" type="button" hidden>이전 항목</button>
+    <button class="button secondary compact" id="preview-browse" type="button" hidden>폴더 열기</button>
+    <a class="button secondary compact" id="preview-download" hidden>다운로드</a>
+    <button class="button secondary compact danger" id="preview-delete" type="button" hidden>삭제</button>
+  </div>
+  <div class="preview-content" id="preview-content" aria-busy="false"></div>
+  <p class="preview-status muted" id="preview-status" role="status" hidden></p>
+</dialog>
+</body>
+</html>
