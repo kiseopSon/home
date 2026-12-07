@@ -1,0 +1,18 @@
+{
+  "schedule_mode": "minute",
+  "schedule_every": 1,
+  "click_enabled": true,
+  "click_x": 0,
+  "click_y": 0,
+  "focus_delay_ms": 250,
+  "clear_before_type": false,
+  "text": "",
+  "enter_mode": "time",
+  "watch_x": 0,
+  "watch_y": 0,
+  "watch_w": 120,
+  "watch_h": 40,
+  "watch_timeout_sec": 30,
+  "watch_tolerance": 20,
+  "presets": []
+}

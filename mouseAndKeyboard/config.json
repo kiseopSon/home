@@ -1,0 +1,28 @@
+{
+  "schedule_mode": "minute",
+  "schedule_every": 3,
+  "click_enabled": true,
+  "click_x": 1381,
+  "click_y": 1328,
+  "focus_delay_ms": 250,
+  "clear_before_type": false,
+  "text": "이어서 진행해 ",
+  "enter_mode": "time",
+  "watch_x": 0,
+  "watch_y": 0,
+  "watch_w": 120,
+  "watch_h": 40,
+  "watch_timeout_sec": 30,
+  "watch_tolerance": 20,
+  "presets": [
+    {
+      "name": "chat gpt 전체화면",
+      "click_x": 1381,
+      "click_y": 1328,
+      "watch_x": 0,
+      "watch_y": 0,
+      "watch_w": 120,
+      "watch_h": 40
+    }
+  ]
+}
